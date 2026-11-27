@@ -6,3 +6,5 @@ dist/
 *.egg-info/
 runs/
 .DS_Store
+
+.pytest_cache/
