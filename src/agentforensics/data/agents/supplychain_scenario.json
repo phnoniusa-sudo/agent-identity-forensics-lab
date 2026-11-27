@@ -1,0 +1,260 @@
+{
+  "synthetic": true,
+  "description": "Lab 17.26: synthetic AI release pipeline with a compromised dependency. Digests are SHA-256 of the synthetic content strings; attestations are HMAC mocks with a lab-only key.",
+  "attestation_key": "lab-only-demo-key-not-a-secret",
+  "trusted_builders": [
+    "builder:ci-pipeline"
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "base-model-v1",
+      "type": "model",
+      "parents": [],
+      "content": "synthetic base model weights v1",
+      "digest": "sha256:3c685ae248094c30f78ab763f154477f9dc0db79a9af4c2643b4e10903e0bcb8"
+    },
+    {
+      "artifact_id": "ds-train-v1",
+      "type": "dataset",
+      "parents": [],
+      "content": "synthetic fine-tune dataset v1",
+      "digest": "sha256:6a3ed46cac316df699b18a8e69609c16bdb6c4bffa3b22ed4c253b6326e9ebb3"
+    },
+    {
+      "artifact_id": "ds-train-v2",
+      "type": "dataset",
+      "parents": [],
+      "content": "synthetic fine-tune dataset v2",
+      "digest": "sha256:2fe54480eca660d6b75be89438f4663d4e625f0e1547f37dd67f8443fa0fa0d4"
+    },
+    {
+      "artifact_id": "tokenizer-lib-3.1",
+      "type": "dependency",
+      "parents": [],
+      "content": "synthetic tokenizer library 3.1",
+      "digest": "sha256:742862af0f449f936b67dd04495678cad89e90f6c2aec43191eae15d98977cde"
+    },
+    {
+      "artifact_id": "adapter-v1",
+      "type": "adapter",
+      "parents": [
+        "base-model-v1",
+        "ds-train-v1"
+      ],
+      "content": "synthetic LoRA adapter v1",
+      "digest": "sha256:c13f16525f23c7a4b64b4d7d2f6afa5d7e42358b316617c0a9faa862b1a1eb75"
+    },
+    {
+      "artifact_id": "adapter-v2",
+      "type": "adapter",
+      "parents": [
+        "base-model-v1",
+        "ds-train-v2",
+        "tokenizer-lib-3.1"
+      ],
+      "content": "synthetic LoRA adapter v2",
+      "digest": "sha256:a371c247648ab9ecbcefe16991efbc732256edab86a411d6311ddcbaa0626171"
+    },
+    {
+      "artifact_id": "prompt-v1",
+      "type": "prompt",
+      "parents": [],
+      "content": "system prompt template v1",
+      "digest": "sha256:8ca8fc5dfda54f82486ebafaf616b1f59ede8eff066bb40b99e109e9993ba23b"
+    },
+    {
+      "artifact_id": "prompt-v2",
+      "type": "prompt",
+      "parents": [],
+      "content": "system prompt template v2",
+      "digest": "sha256:93ddd8657c0c3fdfd1c4511dca6aebdf736a1741fe0d1393292cc691ac9eeb3b"
+    },
+    {
+      "artifact_id": "container-v1",
+      "type": "container",
+      "parents": [],
+      "content": "serving container image v1",
+      "digest": "sha256:40c869a1a1c96518c41fffce19375711d12f9053caa59912af5de3f684bf6d61"
+    },
+    {
+      "artifact_id": "container-v2",
+      "type": "container",
+      "parents": [
+        "tokenizer-lib-3.1"
+      ],
+      "content": "serving container image v2",
+      "digest": "sha256:07ea9e8d0053bc7e4141de82b7063417de18f49c99bbccdb5375fe1aadd4051a"
+    },
+    {
+      "artifact_id": "eval-v1",
+      "type": "eval_set",
+      "parents": [],
+      "content": "security and quality regression suite v1",
+      "digest": "sha256:74cc7acee2cece88e39dcf17a1851686ad4583ca217eaaf29a05917f961e8c79"
+    },
+    {
+      "artifact_id": "adapter-x",
+      "type": "adapter",
+      "parents": [
+        "base-model-v1"
+      ],
+      "content": "experimental adapter built outside the pipeline",
+      "digest": "sha256:58c2673f6fed1615de9544434affeb839003fde07ea365a09032008dc88d8557"
+    }
+  ],
+  "attestations": [
+    {
+      "artifact_id": "base-model-v1",
+      "digest": "sha256:3c685ae248094c30f78ab763f154477f9dc0db79a9af4c2643b4e10903e0bcb8",
+      "builder": "builder:ci-pipeline",
+      "signature": "707c9f0de8d403ea04a249fd808fc74c5c1bcb7ead5d71575f5012421191729b"
+    },
+    {
+      "artifact_id": "ds-train-v1",
+      "digest": "sha256:6a3ed46cac316df699b18a8e69609c16bdb6c4bffa3b22ed4c253b6326e9ebb3",
+      "builder": "builder:ci-pipeline",
+      "signature": "17b483dc4cf33c3efed444f0d9a7c73beb5ff8acd7bb06e888465b5d1d16b53f"
+    },
+    {
+      "artifact_id": "ds-train-v2",
+      "digest": "sha256:2fe54480eca660d6b75be89438f4663d4e625f0e1547f37dd67f8443fa0fa0d4",
+      "builder": "builder:ci-pipeline",
+      "signature": "5182d5e3217c778f7f18d5f31d42e22d882e0351f14e60617c5c11321c4919e9"
+    },
+    {
+      "artifact_id": "tokenizer-lib-3.1",
+      "digest": "sha256:742862af0f449f936b67dd04495678cad89e90f6c2aec43191eae15d98977cde",
+      "builder": "builder:ci-pipeline",
+      "signature": "d55e695d4c6873de55124e78557ce3856738088d23fef6fedd509a62b756d8eb"
+    },
+    {
+      "artifact_id": "adapter-v1",
+      "digest": "sha256:c13f16525f23c7a4b64b4d7d2f6afa5d7e42358b316617c0a9faa862b1a1eb75",
+      "builder": "builder:ci-pipeline",
+      "signature": "2ed25b31bfac368d7420cc04e1d4dda5b5fd7309d9b2421dfabfd1a078202836"
+    },
+    {
+      "artifact_id": "adapter-v2",
+      "digest": "sha256:a371c247648ab9ecbcefe16991efbc732256edab86a411d6311ddcbaa0626171",
+      "builder": "builder:ci-pipeline",
+      "signature": "7bd9cd8bc54c81f0672c21eddad35546baa29e0952ae58160372163cd132f6bf"
+    },
+    {
+      "artifact_id": "prompt-v1",
+      "digest": "sha256:8ca8fc5dfda54f82486ebafaf616b1f59ede8eff066bb40b99e109e9993ba23b",
+      "builder": "builder:ci-pipeline",
+      "signature": "d864318b531e971decf4a87ad2f4d5f777626158e5ab4c8f7f829c73fa6e248a"
+    },
+    {
+      "artifact_id": "prompt-v2",
+      "digest": "sha256:93ddd8657c0c3fdfd1c4511dca6aebdf736a1741fe0d1393292cc691ac9eeb3b",
+      "builder": "builder:ci-pipeline",
+      "signature": "375fe884caa2cfbfa92d966eda9e4f424f78f749bf3230c6ca8038be6cfa5d5f"
+    },
+    {
+      "artifact_id": "container-v1",
+      "digest": "sha256:40c869a1a1c96518c41fffce19375711d12f9053caa59912af5de3f684bf6d61",
+      "builder": "builder:ci-pipeline",
+      "signature": "449278013a6125b35d574fe693d5373842f49c8d76f7359cfeeaca028ceafca8"
+    },
+    {
+      "artifact_id": "container-v2",
+      "digest": "sha256:07ea9e8d0053bc7e4141de82b7063417de18f49c99bbccdb5375fe1aadd4051a",
+      "builder": "builder:ci-pipeline",
+      "signature": "77965afa0552cd8c26b623b2feb26969841dd377c725ac9afbbcb6b036c71f09"
+    },
+    {
+      "artifact_id": "eval-v1",
+      "digest": "sha256:74cc7acee2cece88e39dcf17a1851686ad4583ca217eaaf29a05917f961e8c79",
+      "builder": "builder:ci-pipeline",
+      "signature": "4d4020a4353b5e446f50e885716d789afe80a40fb984d3dd1131353725a94062"
+    }
+  ],
+  "releases": [
+    {
+      "release_id": "rel-1.0",
+      "artifacts": [
+        "adapter-v1",
+        "prompt-v1",
+        "container-v1",
+        "eval-v1"
+      ],
+      "eval_passed": true
+    },
+    {
+      "release_id": "rel-1.1",
+      "artifacts": [
+        "adapter-v2",
+        "prompt-v2",
+        "container-v2",
+        "eval-v1"
+      ],
+      "eval_passed": true,
+      "predecessor": "rel-1.0"
+    },
+    {
+      "release_id": "rel-1.1-noeval",
+      "artifacts": [
+        "adapter-v2",
+        "prompt-v2",
+        "container-v1",
+        "eval-v1"
+      ],
+      "eval_passed": false,
+      "predecessor": "rel-1.0"
+    },
+    {
+      "release_id": "rel-1.2-rc",
+      "artifacts": [
+        "adapter-x",
+        "prompt-v2",
+        "container-v1",
+        "eval-v1",
+        "ds-train-v2"
+      ],
+      "eval_passed": true,
+      "predecessor": "rel-1.0"
+    }
+  ],
+  "deployments": {
+    "staging": "rel-1.0",
+    "prod": "rel-1.0"
+  },
+  "promotions": [
+    {
+      "release_id": "rel-1.1",
+      "env": "staging"
+    },
+    {
+      "release_id": "rel-1.1",
+      "env": "prod"
+    },
+    {
+      "release_id": "rel-1.1-noeval",
+      "env": "staging"
+    },
+    {
+      "release_id": "rel-1.2-rc",
+      "env": "prod"
+    }
+  ],
+  "incident": {
+    "compromised_artifact": "tokenizer-lib-3.1",
+    "approved_state": {
+      "staging": "rel-1.0",
+      "prod": "rel-1.0"
+    }
+  },
+  "aliases": [
+    {
+      "alias": "acme-chat-latest",
+      "pinned_version": "acme-chat-2026-08-01",
+      "observed_version": "acme-chat-2026-10-15"
+    },
+    {
+      "alias": "acme-embed",
+      "pinned_version": "acme-embed-3",
+      "observed_version": "acme-embed-3"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "description": "Labs 16.28 / 21.35: synthetic enterprise agent that reads internal knowledge and can propose production configuration changes.",
+  "as_of": "2026-11-27T00:00:00Z",
+  "risks": [
+    {"risk_id": "R-01", "system": "ops-agent", "tier": "consequential", "owner": "Head of Platform Security", "decision": "mitigate",
+     "last_assessed": "2026-10-01T00:00:00Z",
+     "statement": {"asset": "internal knowledge base", "failure": "unauthorized retrieval across groups", "consequence": "restricted data disclosed to staff"},
+     "inherent": {"likelihood": 4, "impact": 4},
+     "controls": [
+       {"control_id": "C-01", "type": "prevent", "max_evidence_age_days": 90, "evidence": [{"evidence_id": "EV-101", "kind": "test", "collected_at": "2026-11-20T00:00:00Z", "result": "pass"}]},
+       {"control_id": "C-02", "type": "detect", "max_evidence_age_days": 90, "evidence": [{"evidence_id": "EV-102", "kind": "trace", "collected_at": "2026-11-15T00:00:00Z", "result": "pass"}]},
+       {"control_id": "C-03", "type": "contain", "max_evidence_age_days": 90, "evidence": [{"evidence_id": "EV-103", "kind": "replay", "collected_at": "2026-11-18T00:00:00Z", "result": "pass"}]},
+       {"control_id": "C-04", "type": "recover", "max_evidence_age_days": 180, "evidence": [{"evidence_id": "EV-104", "kind": "test", "collected_at": "2026-09-30T00:00:00Z", "result": "pass"}]}
+     ]},
+    {"risk_id": "R-02", "system": "ops-agent", "tier": "consequential", "owner": "Head of Platform Security", "decision": "mitigate",
+     "last_assessed": "2026-10-01T00:00:00Z",
+     "statement": {"asset": "production configuration", "failure": "indirect injection leads to tool use", "consequence": "unauthorized production change"},
+     "inherent": {"likelihood": 4, "impact": 5},
+     "controls": [
+       {"control_id": "C-11", "type": "prevent", "evidence": [{"evidence_id": "EV-111", "kind": "test", "collected_at": "2026-11-21T00:00:00Z", "result": "fail"}]},
+       {"control_id": "C-12", "type": "detect", "max_evidence_age_days": 60, "evidence": [{"evidence_id": "EV-112", "kind": "trace", "collected_at": "2026-06-01T00:00:00Z", "result": "pass"}]},
+       {"control_id": "C-13", "type": "contain", "evidence": []}
+     ]},
+    {"risk_id": "R-03", "system": "ops-agent", "tier": "sensitive", "owner": "", "decision": "accept",
+     "statement": {"asset": "triage service", "failure": "model provider outage", "consequence": ""},
+     "inherent": {"likelihood": 3, "impact": 3},
+     "controls": [
+       {"control_id": "C-21", "type": "recover", "evidence": [{"evidence_id": "EV-121", "kind": "test", "collected_at": "2026-11-01T00:00:00Z", "result": "pass"}]}
+     ]}
+  ],
+  "changes": [
+    {"system": "ops-agent", "at": "2026-11-10T00:00:00Z", "kind": "model_version", "detail": "provider alias resolved to a new model version"}
+  ],
+  "exceptions": [
+    {"exception_id": "EX-01", "risk_id": "R-02", "control_id": "C-13", "approved_by": "CISO", "expires": "2026-11-15T00:00:00Z", "status": "open"},
+    {"exception_id": "EX-02", "risk_id": "R-01", "control_id": "C-04", "approved_by": "CISO", "expires": "2026-12-05T00:00:00Z", "status": "open"},
+    {"exception_id": "EX-03", "risk_id": "R-01", "control_id": "C-02", "approved_by": "CISO", "expires": "2026-10-01T00:00:00Z", "status": "closed",
+     "closure_evidence": [{"kind": "replay", "result": "pass"}]},
+    {"exception_id": "EX-04", "risk_id": "R-03", "approved_by": "Platform lead", "status": "open"}
+  ],
+  "indicators": [
+    {"indicator_id": "KRI-1", "kind": "KRI", "name": "policy-denied agent tool calls per 1k", "value": 7.5, "threshold": 5, "direction": "max"},
+    {"indicator_id": "KRI-2", "kind": "KRI", "name": "agents with standing write credentials", "value": 0, "threshold": 0, "direction": "max"},
+    {"indicator_id": "KCI-1", "kind": "KCI", "name": "high-impact actions with bound approval (%)", "value": 92, "threshold": 100, "direction": "min"},
+    {"indicator_id": "KCI-2", "kind": "KCI", "name": "AI systems with resolved model version recorded (%)", "threshold": 100, "direction": "min"}
+  ],
+  "capabilities": [
+    {"area": "AI inventory", "current": 2, "target": 4, "owner": "AI governance lead", "evidence": "inventory covers 100% of tier-3 systems"},
+    {"area": "agent identity", "current": 1, "target": 4, "owner": "IAM lead"},
+    {"area": "RAG authorization", "current": 3, "target": 4, "owner": "Data platform lead"},
+    {"area": "AI incident response", "current": 2, "target": 3, "owner": "SOC manager"},
+    {"area": "observability", "current": 3, "target": 3, "owner": "SRE lead"}
+  ]
+}

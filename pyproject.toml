@@ -19,7 +19,7 @@ agentforensics = "agentforensics.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-agentforensics = ["data/*.jsonl"]
+agentforensics = ["data/*.jsonl", "data/agents/*.json"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
