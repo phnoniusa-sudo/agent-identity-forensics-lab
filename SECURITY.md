@@ -89,6 +89,18 @@ Run the tool in a virtual environment or other isolated working directory, on sy
 
 Findings include a suggested response, but the suggestion is informational only. The tool does not revoke permissions, disable identities, call external APIs, or otherwise change any system under review. The bundled demo marks one simulated action as blocked by demo policy; that label is data in the synthetic fixture, not an action the tool performs.
 
+### Defensive agents (`gateway`, `rag`, `supplychain`, `soc`, `risk`)
+
+The five agents under `src/agentforensics/agents/` read a single JSON scenario file passed with `run --input`; treat it as untrusted in the same way as event files. Required top-level and per-item fields are checked and raise `InputError` (CLI exit `2`), and timestamps must be ISO-8601. Deeper nested values are not fully schema-validated. The commands exit `1` when any reported gate fails. `--out` writes one JSON report with the same unsandboxed path handling described above.
+
+Limits to keep in mind:
+
+- The agents take no real actions. "Allowed" or "executed" actions are recorded as mock decisions only; nothing is isolated, blocked, deleted or revoked outside the in-memory scenario.
+- SupplyChainSentinel's attestations are HMAC-SHA256 mocks with a lab-only key stored in the bundled scenario. They show the verification step; they are not signatures, and anyone with the scenario file can forge them.
+- Detection of instruction-like text and credential material uses a short list of regular expressions. It labels obvious cases in synthetic data and will miss paraphrased or encoded content; it is not a prompt-injection or secret-scanning product.
+- DataSteward's retrieval score is token overlap, not embeddings, and its classification and group model is deliberately simple.
+- RiskStrategist's residual score (20% reduction per effective control type) is an illustrative rule, not a calibrated risk model.
+
 ## Known limitations
 
 The following input-handling gaps are documented rather than treated as silent guarantees. They are limitations of the current MVP, not protections.

@@ -25,3 +25,8 @@ jobs:
         run: agentforensics demo --out runs/ci
       - name: Verify evidence chain
         run: agentforensics verify --input runs/ci/evidence.jsonl
+      - name: Run agent demos
+        run: |
+          for agent in gateway rag supplychain soc risk; do
+            agentforensics "$agent" demo --out "runs/ci/agent-$agent.json"
+          done
