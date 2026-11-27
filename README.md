@@ -104,6 +104,11 @@ src/agentforensics/
 
 > Agent Identity Forensics Lab correlates synthetic AI-agent identities, task mandates, permissions, approvals, and tool actions into an explainable incident timeline, then produces a locally verifiable evidence package without connecting to a production tenant.
 
+## Contributing and security
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup, tests, style, and pull requests
+- [SECURITY.md](SECURITY.md) — supported versions, private vulnerability reporting, and how the tool handles untrusted input
+
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
